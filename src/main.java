@@ -1,7 +1,5 @@
-public class main{
-    private String meno;
-    public main(String meno){
-        this.meno = meno;
-        System.out.println("hello "+ meno);
+public class main {
+    public static void main(String[] args){
+        return;
     }
 }
