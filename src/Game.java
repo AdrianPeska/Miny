@@ -19,7 +19,6 @@ public class Game {
 
     public void setFlag(int column, int row) {
         this.grid[column][row].changeFlag();
-
     }
 
     public boolean isEnd() {
