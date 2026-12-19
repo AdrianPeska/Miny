@@ -2,6 +2,9 @@ import fri.shapesge.TextBlock;
 import fri.shapesge.FontStyle;
 import fri.shapesge.Rectangle;
 
+/*
+    @author Adrián Peška
+*/
 public class Game {
     public static final int[] TILE_OFFSET = new int[]{125, 65};
     private Tile[][] tiles;
