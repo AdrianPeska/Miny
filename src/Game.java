@@ -63,11 +63,11 @@ public class Game {
     public void startGame() {
         this.state = GameState.START;
         this.tick = 0;
-        this.updateTimer();
+        this.updateText("timer");
 
         this.mineCount = 0;
         this.realMineCount = 0;
-        this.updateCounter();
+        this.updateText("counter");
 
         int gridSize = this.getGridSize();
         for (int i = 0; i < gridSize; i++) {
@@ -85,16 +85,22 @@ public class Game {
     public void tickTimer() {
         if (this.state == GameState.RUNNING) {
             this.tick++;
-            this.updateTimer();
+            this.updateText("timer");
         }
     }
 
-    public void updateTimer() {
-        this.gameTimer.changeText(String.format("Timer: %s", this.tick));
-    }
-
-    public void updateCounter() {
-        this.mineCounter.changeText(String.format("Mines: %s", this.mineCount));
+    private void updateText(String text) {
+        switch (text) {
+            case "timer" -> {
+                this.gameTimer.changeText(String.format("Timer: %s", this.tick));
+            }
+            case "counter" -> {
+                this.mineCounter.changeText(String.format("Mines: %s", this.mineCount));
+            }
+            default -> {
+                return;
+            }
+        }
     }
 
     public int getGridSize() {
@@ -124,7 +130,7 @@ public class Game {
                     }
                 }
 
-                this.updateCounter();
+                this.updateText("counter");
 
                 for (int i = 0; i < gridSize; i++) {
                     for (int j = 0; j < gridSize; j++) {
@@ -224,7 +230,7 @@ public class Game {
                 tile.setFlag();
 
                 this.mineCount--;
-                this.updateCounter();
+                this.updateText("counter");
 
                 if (tile.isTileMine()) {
                     this.realMineCount--;
@@ -234,7 +240,7 @@ public class Game {
                 tile.removeFlag();
 
                 this.mineCount++;
-                this.updateCounter();
+                this.updateText("counter");
 
                 if (tile.isTileMine()) {
                     this.realMineCount++;
