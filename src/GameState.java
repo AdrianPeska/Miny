@@ -1,3 +1,3 @@
 public enum GameState {
-    RUNNING, WON, LOST;
+    RUNNING, WON, LOST, START;
 }
